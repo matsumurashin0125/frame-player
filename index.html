@@ -28,55 +28,75 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 #app{display:flex;flex-direction:column;height:100dvh;padding-top:var(--safe-t)}
 
 /* top bar */
-#top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:4px}
-#top .grp{display:flex;gap:4px}
-.ib{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--fg)}
+#top{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;gap:2px}
+#top .grp{display:flex;gap:2px}
+.ib{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--fg);position:relative}
 .ib.on{color:var(--accent)}
 .ib:active{background:#ffffff14}
+.ib .sub{position:absolute;right:2px;bottom:1px;font-size:9px;font-weight:700}
+.hide{display:none!important}
 
-/* stage */
-#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;touch-action:none}
-#vwrap{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 0}
-video{max-width:100%;max-height:100%;display:block}
+/* stage & panes */
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;display:grid;gap:2px;touch-action:none}
+#stage.single{grid-template:1fr/1fr}
+#stage.single .pane[data-i="1"]{display:none}
+#stage.v{grid-template:1fr 1fr/1fr}
+#stage.h{grid-template:1fr/1fr 1fr}
+.pane{position:relative;overflow:hidden;min-height:0;min-width:0;touch-action:none}
+#stage:not(.single) .pane::after{content:"";position:absolute;inset:0;border:2px solid transparent;pointer-events:none;border-radius:2px}
+#stage:not(.single) .pane.active::after{border-color:var(--accent)}
+.vwrap{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 0}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 video.mirror{transform:scaleX(-1)}
-#empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);padding:24px}
-#empty button{margin-top:14px;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600}
-#ctrl{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none;transition:opacity .2s}
-#ctrl button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;font-size:11px;font-weight:600}
+.pempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);padding:16px}
+.pempty button{margin-top:12px;background:var(--accent);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600}
+.ptag{position:absolute;top:6px;left:6px;background:#000a;padding:2px 7px;border-radius:6px;font-size:11px;font-variant-numeric:tabular-nums;pointer-events:none;display:none}
+#stage:not(.single) .ptag{display:block}
+.pzoom{position:absolute;top:6px;right:6px;background:#000a;padding:2px 7px;border-radius:6px;font-size:11px;pointer-events:none;display:none}
+
+#ctrl{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:none;transition:opacity .2s;z-index:5}
 #ctrl.hid{opacity:0}#ctrl.hid button{pointer-events:none}
-#ctrl #play{width:58px;height:58px}
+#ctrl button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;font-size:11px;font-weight:600}
+#ctrl #play{width:56px;height:56px}
 #ctrl #play svg{width:28px;height:28px;fill:currentColor;stroke:none}
-#badge{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#000a;padding:4px 10px;border-radius:999px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#badge{position:absolute;top:52px;left:50%;transform:translateX(-50%);background:#000b;padding:4px 10px;border-radius:999px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6;white-space:nowrap}
 #badge.show{opacity:1}
-#zoomInfo{position:absolute;top:10px;right:10px;background:#000a;padding:3px 8px;border-radius:8px;font-size:11px;display:none}
+
+/* zoom bar */
+#zoomBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#000c;border:1px solid #ffffff22;border-radius:999px;padding:3px;z-index:6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#zoomBar button{width:36px;height:32px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:17px}
+#zoomBar button:active{background:#ffffff1a}
+#zoomBar #zLvl{min-width:46px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+#zoomBar #zReset{width:auto;padding:0 10px;font-size:12px;font-weight:600;color:var(--accent)}
 
 /* jog dial */
-#jog{position:absolute;right:12px;bottom:92px;width:112px;height:112px;border-radius:50%;
-  background:radial-gradient(circle,#000c 55%,#111c 100%);border:1px solid #ffffff33;touch-action:none;display:none}
+#jog{position:absolute;right:10px;bottom:84px;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle,#000c 55%,#111c 100%);border:1px solid #ffffff33;touch-action:none;display:none;z-index:5}
 #jog.show{display:block}
-#jogTicks{position:absolute;inset:0}
+#jogTicks{position:absolute;inset:0;width:100%;height:100%}
 #jogNum{position:absolute;inset:0;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;pointer-events:none}
 
 /* bottom panel */
-#panel{background:var(--panel);padding:8px 12px calc(10px + var(--safe-b));border-top:1px solid var(--line)}
+#panel{background:var(--panel);padding:6px 12px calc(8px + var(--safe-b));border-top:1px solid var(--line)}
 #info{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;font-size:12.5px;color:#ddd;min-height:28px}
 #info .frame{color:var(--dim)}
+#info .who{color:var(--accent);font-weight:700;display:none}
 #info .sp{flex:1}
-#seek{position:relative;height:34px;touch-action:none;margin:2px 4px}
-#track{position:absolute;left:0;right:0;top:15px;height:4px;background:#3a3a42;border-radius:2px}
-#range{position:absolute;top:13px;height:8px;background:#ffb02055;border-radius:2px;display:none}
-#fill{position:absolute;left:0;top:15px;height:4px;background:var(--accent);border-radius:2px}
-#knob{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
-.mk{position:absolute;top:6px;width:2px;height:22px;margin-left:-1px;background:var(--accent2);border-radius:1px}
-.mk.ab{background:var(--accent);height:24px;top:5px}
+#seek{position:relative;height:32px;touch-action:none;margin:0 4px}
+#track{position:absolute;left:0;right:0;top:14px;height:4px;background:#3a3a42;border-radius:2px}
+#range{position:absolute;top:12px;height:8px;background:#ffb02055;border-radius:2px;display:none}
+#fill{position:absolute;left:0;top:14px;height:4px;background:var(--accent);border-radius:2px}
+#knob{position:absolute;top:7px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0008}
+.mk{position:absolute;top:5px;width:2px;height:22px;margin-left:-1px;background:var(--accent2);border-radius:1px}
+.mk.ab{background:var(--accent);height:24px;top:4px}
 .mk.ab::after{content:attr(data-l);position:absolute;top:-2px;left:4px;font-size:9px;color:var(--accent);font-weight:700}
-.row{display:flex;align-items:center;gap:6px;margin-top:6px}
+.row{display:flex;align-items:center;gap:6px;margin-top:4px}
 .row .sp{flex:1}
 .pill{min-width:38px;height:34px;padding:0 10px;border-radius:999px;display:grid;place-items:center;font-size:13px;font-weight:600;color:#ddd}
 .pill.on{background:var(--accent);color:#fff}
 .circ{width:36px;height:36px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font-weight:700;font-size:14px;color:#ddd}
 .circ.on{background:var(--accent);border-color:var(--accent);color:#fff}
-#speeds{display:flex;justify-content:space-between;margin-top:6px}
+#speeds{display:flex;justify-content:space-between;margin-top:4px}
 #speeds .pill{min-width:0;flex:1;padding:0 2px}
 
 /* sheets */
@@ -109,22 +129,34 @@ label.chk input{width:20px;height:20px;accent-color:var(--accent)}
   <div id="top">
     <div class="grp">
       <button class="ib" id="btnOpen" title="動画を開く"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      <button class="ib" id="btnSplit" title="画面分割"><svg viewBox="0 0 24 24" id="splitIcon"></svg></button>
+      <button class="ib hide" id="btnSync" title="2画面を連動"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <button class="ib" id="btnZoom" title="拡大"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></button>
       <button class="ib" id="btnMirror" title="左右反転"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 6 3 18h6zM15 6l6 12h-6z"/></svg></button>
       <button class="ib" id="btnJog" title="ジョグダイヤル"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/></svg></button>
-      <button class="ib" id="btnZoomReset" title="ズームをリセット"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg></button>
     </div>
     <div class="grp">
       <button class="ib" id="btnMarks" title="マーカー一覧"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></button>
-      <button class="ib" id="btnSettings" title="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="ib" id="btnSettings" title="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
       <button class="ib" id="btnSave" title="保存"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
     </div>
   </div>
 
-  <div id="stage">
-    <div id="vwrap"><video id="v" playsinline webkit-playsinline preload="auto"></video></div>
-    <div id="empty"><div>動画を選んでください<br><small>コマ送り・区間ループ・書き出しができます</small><br><button id="btnOpen2">動画を開く</button></div></div>
+  <div id="stage" class="single">
+    <div class="pane active" data-i="0">
+      <div class="vwrap"><video playsinline webkit-playsinline preload="auto"></video></div>
+      <div class="pempty"><div>動画を選んでください<br><small>コマ送り・区間ループ・書き出しができます</small><br><button class="openHere">動画を開く</button></div></div>
+      <div class="ptag">1</div><div class="pzoom"></div>
+    </div>
+    <div class="pane" data-i="1">
+      <div class="vwrap"><video playsinline webkit-playsinline preload="auto"></video></div>
+      <div class="pempty"><div>2つ目の動画<br><small>比較したい動画を選んでください</small><br><button class="openHere">動画を開く</button></div></div>
+      <div class="ptag">2</div><div class="pzoom"></div>
+    </div>
+    <div id="zoomBar" class="hide">
+      <button id="zOut" title="縮小">−</button><span id="zLvl">1.0×</span><button id="zIn" title="拡大">＋</button><button id="zReset">リセット</button>
+    </div>
     <div id="badge"></div>
-    <div id="zoomInfo"></div>
     <div id="ctrl" style="display:none">
       <button id="back10" title="10コマ戻る">-10</button>
       <button id="back1" title="1コマ戻る"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-9 6 9 6z" fill="currentColor"/></svg></button>
@@ -137,6 +169,7 @@ label.chk input{width:20px;height:20px;accent-color:var(--accent)}
 
   <div id="panel">
     <div id="info">
+      <span class="who" id="who">1</span>
       <span id="time">0:00.00 / 0:00.00</span>
       <span class="frame" id="frame">#0</span>
       <span class="sp"></span>
@@ -158,12 +191,12 @@ label.chk input{width:20px;height:20px;accent-color:var(--accent)}
 <input type="file" id="file" accept="video/*" hidden>
 
 <div class="sheet" id="saveSheet"><div class="box">
-  <h3>保存</h3>
+  <h3>保存 <small id="saveWho" class="lbl"></small></h3>
   <button class="item" id="saveFrame"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><div>このコマを画像で保存<small>表示中のフレームをPNGで</small></div></button>
   <button class="item" id="saveClip"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><div>A〜B区間を動画で保存<small id="clipDesc">区間を書き出し</small></div></button>
   <label class="chk"><input type="checkbox" id="optSpeed"> 現在の再生速度で書き出す（スロー動画にする）</label>
   <label class="chk"><input type="checkbox" id="optAudio" checked> 音声を含める（1x時のみ）</label>
-  <p class="lbl">書き出しは区間をリアルタイムで再生しながら録画します。0.25xなら区間の4倍の時間がかかります。</p>
+  <p class="lbl">画面分割中は、選択中（青枠）の動画が保存されます。書き出しは区間をリアルタイム再生しながら録画するため、0.25xなら区間の4倍の時間がかかります。</p>
 </div></div>
 
 <div class="sheet" id="setSheet"><div class="box">
@@ -171,7 +204,10 @@ label.chk input{width:20px;height:20px;accent-color:var(--accent)}
   <div class="lbl">フレームレート（コマ送りの1コマ幅）</div>
   <div class="opt" id="fpsOpts"></div>
   <div class="lbl" id="fpsDetected"></div>
-  <div class="lbl" style="margin-top:14px">キーボード：Space 再生 / ← → 1コマ / Shift+← → 10コマ / A・B 区間 / L ループ / M マーカー / [ ] 速度</div>
+  <div class="lbl" style="margin-top:14px">画面分割：分割ボタンで 1画面 → 上下 → 左右 を切替。タップした側が操作対象（青枠）。リンクボタンONで再生・コマ送り・速度が2画面連動します。</div>
+  <div class="lbl" style="margin-top:8px">拡大：ピンチ、ダブルタップ、または虫めがねボタン。拡大中は1本指でドラッグして移動。</div>
+  <div class="lbl" style="margin-top:8px">キーボード：Space 再生 / ← → 1コマ / Shift+← → 10コマ / A・B 区間 / L ループ / M マーカー / [ ] 速度 / Tab 画面切替 / + − 0 拡大</div>
+  <div class="lbl" style="margin-top:8px" id="offlineState"></div>
 </div></div>
 
 <div class="sheet" id="markSheet"><div class="box">
@@ -186,16 +222,35 @@ label.chk input{width:20px;height:20px;accent-color:var(--accent)}
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const v = $('v');
 const SPEEDS = [0.1, 0.25, 0.5, 1, 2, 3];
 const FPS_OPTS = ['auto', 24, 25, 30, 60, 120, 240];
+const LAYOUTS = ['single', 'v', 'h'];
 
-const st = {
-  fps: 30, fpsMode: 'auto', detectedFps: 0,
-  A: null, B: null, loop: true, speed: 1, mirror: false,
-  marks: [], name: '', url: null, holding: false, exporting: false,
-  zoom: 1, tx: 0, ty: 0,
+const store = {
+  get(k, d) { try { const x = localStorage.getItem('fp:' + k); return x == null ? d : JSON.parse(x); } catch { return d; } },
+  set(k, x) { try { localStorage.setItem('fp:' + k, JSON.stringify(x)); } catch {} },
 };
+
+const g = {
+  speed: 1, loop: true, layout: 'single', sync: store.get('sync', true),
+  fpsMode: store.get('fpsMode', 'auto'), active: 0, holding: false, exporting: false, openTarget: 0,
+};
+
+/* ---------- panes ---------- */
+const stage = $('stage');
+const panes = [...document.querySelectorAll('.pane')].map((el, i) => ({
+  i, el, v: el.querySelector('video'), wrap: el.querySelector('.vwrap'),
+  empty: el.querySelector('.pempty'), tag: el.querySelector('.ptag'), zinfo: el.querySelector('.pzoom'),
+  A: null, B: null, marks: [], mirror: false, zoom: 1, tx: 0, ty: 0,
+  name: '', key: '', url: null, detectedFps: 0, fpsSamples: [], lastFrame: null, wasPaused: true,
+}));
+const P = () => panes[g.active];
+const visible = () => g.layout === 'single' ? [panes[0]] : panes;
+const loaded = () => visible().filter(p => p.v.src);
+const targets = () => (g.layout !== 'single' && g.sync) ? loaded() : (P().v.src ? [P()] : []);
+const fpsOf = p => g.fpsMode === 'auto' ? (p.detectedFps || 30) : g.fpsMode;
+const frameOf = (p, t) => Math.floor(t * fpsOf(p) + 1e-3);
+const dur = p => (isFinite(p.v.duration) ? p.v.duration : 0);
 
 /* ---------- utils ---------- */
 const fmt = t => {
@@ -203,8 +258,6 @@ const fmt = t => {
   const m = Math.floor(t / 60), s = t - m * 60;
   return `${m}:${s.toFixed(2).padStart(5, '0')}`;
 };
-const frameOf = t => Math.floor(t * st.fps + 1e-3);
-const dur = () => (isFinite(v.duration) ? v.duration : 0);
 let toastT;
 function toast(msg) {
   const el = $('toast'); el.textContent = msg; el.classList.add('show');
@@ -215,105 +268,121 @@ function badge(msg) {
   const el = $('badge'); el.textContent = msg; el.classList.add('show');
   clearTimeout(badgeT); badgeT = setTimeout(() => el.classList.remove('show'), 900);
 }
-const store = {
-  get(k, d) { try { const x = localStorage.getItem('fp:' + k); return x == null ? d : JSON.parse(x); } catch { return d; } },
-  set(k, x) { try { localStorage.setItem('fp:' + k, JSON.stringify(x)); } catch {} },
-};
+
+/* ---------- active pane ---------- */
+function setActive(i) {
+  if (g.layout === 'single') i = 0;
+  g.active = i;
+  panes.forEach(p => p.el.classList.toggle('active', p.i === i));
+  $('who').textContent = i + 1;
+  $('btnMirror').classList.toggle('on', P().mirror);
+  lastRender = ''; renderMarks(); render(); setPlayIcon(); updateZoomUI();
+}
 
 /* ---------- open ---------- */
-$('btnOpen').onclick = $('btnOpen2').onclick = () => $('file').click();
-$('file').onchange = e => { const f = e.target.files[0]; if (f) openFile(f); e.target.value = ''; };
+function pickFile(i) { g.openTarget = i; $('file').click(); }
+$('btnOpen').onclick = () => pickFile(g.active);
+panes.forEach(p => p.el.querySelector('.openHere').onclick = e => { e.stopPropagation(); setActive(p.i); pickFile(p.i); });
+$('file').onchange = e => { const f = e.target.files[0]; if (f) openFile(panes[g.openTarget], f); e.target.value = ''; };
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => {
-  e.preventDefault(); const f = [...e.dataTransfer.files].find(f => f.type.startsWith('video'));
-  if (f) openFile(f);
+  e.preventDefault();
+  const fs = [...e.dataTransfer.files].filter(f => f.type.startsWith('video'));
+  if (!fs.length) return;
+  if (fs.length > 1 && g.layout === 'single') setLayout('v');
+  fs.slice(0, g.layout === 'single' ? 1 : 2).forEach((f, k) => openFile(panes[fs.length > 1 ? k : g.active], f));
 });
 
-function openFile(f) {
-  if (st.url) URL.revokeObjectURL(st.url);
-  st.url = URL.createObjectURL(f);
-  st.name = f.name.replace(/\.[^.]+$/, '');
-  st.key = `${f.name}|${f.size}`;
-  const saved = store.get('vid:' + st.key, null);
-  st.A = saved?.A ?? null; st.B = saved?.B ?? null; st.marks = saved?.marks ?? [];
-  st.detectedFps = 0; fpsSamples.length = 0;
-  v.src = st.url;
-  v.load();
-  $('empty').style.display = 'none';
+function openFile(p, f) {
+  if (p.url) URL.revokeObjectURL(p.url);
+  p.url = URL.createObjectURL(f);
+  p.name = f.name.replace(/\.[^.]+$/, '');
+  p.key = `${f.name}|${f.size}`;
+  const saved = store.get('vid:' + p.key, null);
+  p.A = saved?.A ?? null; p.B = saved?.B ?? null; p.marks = saved?.marks ?? [];
+  p.detectedFps = 0; p.fpsSamples.length = 0; p.lastFrame = null;
+  p.v.src = p.url; p.v.load();
+  p.empty.style.display = 'none';
   $('ctrl').style.display = 'flex';
-  resetZoom();
+  resetZoom(p);
+  setActive(p.i);
 }
-function persist() {
-  if (st.key) store.set('vid:' + st.key, { A: st.A, B: st.B, marks: st.marks });
-}
+function persist(p) { if (p.key) store.set('vid:' + p.key, { A: p.A, B: p.B, marks: p.marks }); }
 
-v.addEventListener('loadedmetadata', () => {
-  v.playbackRate = st.speed;
-  // iOS needs a frame decoded before stepping works reliably
-  v.currentTime = Math.min(0.001, dur());
-  render();
+panes.forEach(p => {
+  const v = p.v;
+  v.addEventListener('loadedmetadata', () => {
+    v.playbackRate = g.speed;
+    v.currentTime = Math.min(0.001, dur(p));
+    setJog(jogOn); renderMarks(); render();
+  });
+  v.addEventListener('play', setPlayIcon);
+  v.addEventListener('pause', setPlayIcon);
+  v.addEventListener('seeked', () => { if (p === P()) render(); });
+  v.addEventListener('durationchange', () => { if (p === P()) { renderMarks(); render(); } });
+  v.addEventListener('ended', () => {
+    if (g.loop && !g.exporting) { v.currentTime = p.A ?? 0; v.play(); }
+  });
+  if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+    const cb = (now, meta) => { detectFps(p, meta); v.requestVideoFrameCallback(cb); };
+    v.requestVideoFrameCallback(cb);
+  }
 });
 
 /* ---------- fps detection ---------- */
-const fpsSamples = [];
-let lastFrame = null;
-function onVideoFrame(now, meta) {
-  if (lastFrame && meta.presentedFrames - lastFrame.pf === 1 && !v.paused && v.playbackRate === 1) {
-    const d = meta.mediaTime - lastFrame.mt;
+function detectFps(p, meta) {
+  const v = p.v, lf = p.lastFrame;
+  if (lf && meta.presentedFrames - lf.pf === 1 && !v.paused && v.playbackRate === 1) {
+    const d = meta.mediaTime - lf.mt;
     if (d > 0.001 && d < 0.2) {
-      fpsSamples.push(d);
-      if (fpsSamples.length > 90) fpsSamples.shift();
-      if (fpsSamples.length >= 20) {
-        const s = [...fpsSamples].sort((a, b) => a - b);
-        const med = s[s.length >> 1];
-        const raw = 1 / med;
+      p.fpsSamples.push(d);
+      if (p.fpsSamples.length > 90) p.fpsSamples.shift();
+      if (p.fpsSamples.length >= 20) {
+        const s = [...p.fpsSamples].sort((a, b) => a - b);
+        const raw = 1 / s[s.length >> 1];
         const snap = [24, 25, 30, 50, 60, 120, 240].reduce((a, b) => Math.abs(b - raw) < Math.abs(a - raw) ? b : a);
         const fps = Math.abs(snap - raw) / snap < 0.06 ? snap : Math.round(raw);
-        if (fps !== st.detectedFps) {
-          st.detectedFps = fps;
-          if (st.fpsMode === 'auto') { st.fps = fps; renderFpsOpts(); }
-        }
+        if (fps !== p.detectedFps) { p.detectedFps = fps; lastRender = ''; }
       }
     }
   }
-  lastFrame = { pf: meta.presentedFrames, mt: meta.mediaTime };
-  v.requestVideoFrameCallback(onVideoFrame);
+  p.lastFrame = { pf: meta.presentedFrames, mt: meta.mediaTime };
 }
-if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) v.requestVideoFrameCallback(onVideoFrame);
 
 /* ---------- playback ---------- */
-const playPath = $('playIcon');
 function setPlayIcon() {
-  playPath.innerHTML = v.paused ? '<path d="M7 4.5v15l13-7.5z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  const playing = targets().some(p => !p.v.paused);
+  $('playIcon').innerHTML = playing ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4.5v15l13-7.5z"/>';
 }
-v.addEventListener('play', setPlayIcon);
-v.addEventListener('pause', setPlayIcon);
+function startOf(p) { return p.A ?? 0; }
+function endOf(p) { return p.B ?? dur(p); }
 function togglePlay() {
-  if (!v.src) return;
-  if (v.paused) {
-    if (st.loop && st.A != null && st.B != null && (v.currentTime >= st.B - 0.01 || v.currentTime < st.A)) v.currentTime = st.A;
-    else if (v.ended) v.currentTime = st.A ?? 0;
-    v.play();
-  } else v.pause();
+  const ts = targets(); if (!ts.length) return;
+  const playing = ts.some(p => !p.v.paused);
+  if (playing) { ts.forEach(p => p.v.pause()); return; }
+  ts.forEach(p => {
+    const t = p.v.currentTime;
+    if (g.loop && (t >= endOf(p) - 0.01 || (p.A != null && t < p.A))) p.v.currentTime = startOf(p);
+    else if (p.v.ended) p.v.currentTime = startOf(p);
+    p.v.playbackRate = g.speed;
+    p.v.play().catch(() => {});
+  });
 }
 $('play').onclick = togglePlay;
 
-function step(n) {
-  if (!v.src) return;
+function stepPane(p, n) {
+  const v = p.v, fps = fpsOf(p);
   v.pause();
-  const f = Math.max(0, frameOf(v.currentTime) + n);
-  // aim at middle of the target frame so rounding never lands on the neighbour
-  let t = (f + 0.5) / st.fps;
-  t = Math.min(Math.max(0, t), Math.max(0, dur() - 0.5 / st.fps));
+  const f = Math.max(0, frameOf(p, v.currentTime) + n);
+  let t = (f + 0.5) / fps;
+  t = Math.min(Math.max(0, t), Math.max(0, dur(p) - 0.5 / fps));
   v.currentTime = t;
-  render();
 }
+function step(n) { targets().forEach(p => stepPane(p, n)); render(); }
 $('back1').onclick = () => step(-1);
 $('fwd1').onclick = () => step(1);
 $('back10').onclick = () => step(-10);
 $('fwd10').onclick = () => step(10);
-
-// hold-to-repeat on step buttons
 for (const [id, n] of [['back1', -1], ['fwd1', 1]]) {
   let t1, t2;
   const el = $(id);
@@ -327,111 +396,171 @@ function renderSpeeds() {
   $('speeds').innerHTML = '';
   for (const s of SPEEDS) {
     const b = document.createElement('button');
-    b.className = 'pill' + (s === st.speed ? ' on' : '');
+    b.className = 'pill' + (s === g.speed ? ' on' : '');
     b.textContent = s + 'x';
     b.onclick = () => setSpeed(s);
     $('speeds').appendChild(b);
   }
 }
 function setSpeed(s) {
-  st.speed = s; if (!st.holding) v.playbackRate = s;
+  g.speed = s;
+  if (!g.holding) panes.forEach(p => { if (p.v.src) p.v.playbackRate = s; });
   renderSpeeds(); badge(s + 'x');
 }
 
-/* long-press on stage = 1.5x temporarily */
-let holdT = null, holdStart = null;
-const stage = $('stage');
-stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button,#jog')) return;
-  holdStart = { x: e.clientX, y: e.clientY };
-  holdT = setTimeout(() => {
-    if (!v.src || pointers.size > 1) return;
-    st.holding = true; st.wasPaused = v.paused;
-    v.playbackRate = 1.5; if (v.paused) v.play();
-    badge('▶▶ 1.5x');
-  }, 380);
-});
-stage.addEventListener('pointermove', e => {
-  if (holdStart && Math.hypot(e.clientX - holdStart.x, e.clientY - holdStart.y) > 12) clearTimeout(holdT);
-});
-function endHold() {
-  clearTimeout(holdT); holdStart = null;
-  if (st.holding) {
-    st.holding = false; v.playbackRate = st.speed;
-    if (st.wasPaused) v.pause();
-    return true;
-  }
-  return false;
+/* ---------- layout / split ---------- */
+const SPLIT_ICONS = {
+  single: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  v: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/>',
+  h: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/>',
+};
+function setLayout(l) {
+  g.layout = l;
+  stage.className = l;
+  $('splitIcon').innerHTML = SPLIT_ICONS[l];
+  $('btnSplit').classList.toggle('on', l !== 'single');
+  $('btnSync').classList.toggle('hide', l === 'single');
+  if (l === 'single') { panes[1].v.pause(); setActive(0); }
+  else setActive(g.active);
+  panes.forEach(p => clampPan(p));
+  if (l !== 'single' && !panes[1].v.src) toast('下(右)の画面をタップして2本目の動画を開いてください');
 }
-stage.addEventListener('pointerup', e => {
-  const wasHold = st.holding;
-  endHold();
-  if (!wasHold && !e.target.closest('button,#jog') && v.src && pointers.size === 0 && !panMoved) {
-    // single tap on video toggles control visibility
-    $('ctrl').classList.toggle('hid');
-  }
-});
-stage.addEventListener('pointercancel', endHold);
-stage.addEventListener('contextmenu', e => e.preventDefault());
+$('btnSplit').onclick = () => {
+  const l = LAYOUTS[(LAYOUTS.indexOf(g.layout) + 1) % LAYOUTS.length];
+  setLayout(l);
+  badge({ single: '1画面', v: '上下に分割', h: '左右に分割' }[l]);
+};
+function setSync(on) {
+  g.sync = on; store.set('sync', on);
+  $('btnSync').classList.toggle('on', on);
+}
+$('btnSync').onclick = () => { setSync(!g.sync); badge(g.sync ? '2画面連動 ON' : '2画面連動 OFF'); setPlayIcon(); };
 
-/* ---------- pinch zoom / pan ---------- */
-const pointers = new Map();
-let pinch = null, panMoved = false;
-const vwrap = $('vwrap');
-function applyZoom() {
-  vwrap.style.transform = `translate(${st.tx}px,${st.ty}px) scale(${st.zoom})`;
-  const zi = $('zoomInfo');
-  zi.style.display = st.zoom > 1.01 ? 'block' : 'none';
-  zi.textContent = st.zoom.toFixed(1) + '×';
+/* ---------- zoom / pan ---------- */
+function clampPan(p) {
+  const r = p.el.getBoundingClientRect();
+  const minX = r.width - r.width * p.zoom, minY = r.height - r.height * p.zoom;
+  p.tx = Math.min(0, Math.max(minX, p.tx));
+  p.ty = Math.min(0, Math.max(minY, p.ty));
 }
-function resetZoom() { st.zoom = 1; st.tx = 0; st.ty = 0; applyZoom(); }
-$('btnZoomReset').onclick = resetZoom;
-stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button,#jog')) return;
-  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  panMoved = false;
-  if (pointers.size === 2) {
+function applyZoom(p) {
+  clampPan(p);
+  p.wrap.style.transform = `translate(${p.tx}px,${p.ty}px) scale(${p.zoom})`;
+  p.zinfo.style.display = p.zoom > 1.01 ? 'block' : 'none';
+  p.zinfo.textContent = p.zoom.toFixed(1) + '×';
+  if (p === P()) updateZoomUI();
+}
+function zoomAt(p, z, x, y) {
+  z = Math.min(8, Math.max(1, z));
+  // keep content point under (x,y) fixed
+  p.tx = x - (x - p.tx) * (z / p.zoom);
+  p.ty = y - (y - p.ty) * (z / p.zoom);
+  p.zoom = z;
+  if (z === 1) { p.tx = 0; p.ty = 0; }
+  applyZoom(p);
+}
+function zoomCenter(p, z) {
+  const r = p.el.getBoundingClientRect();
+  zoomAt(p, z, r.width / 2, r.height / 2);
+}
+function resetZoom(p) { p.zoom = 1; p.tx = 0; p.ty = 0; applyZoom(p); }
+function updateZoomUI() {
+  $('zLvl').textContent = P().zoom.toFixed(1) + '×';
+  $('btnZoom').classList.toggle('on', !$('zoomBar').classList.contains('hide') || P().zoom > 1.01);
+}
+const ZSTEPS = [1, 1.5, 2, 3, 4, 6, 8];
+$('btnZoom').onclick = () => { $('zoomBar').classList.toggle('hide'); updateZoomUI(); };
+$('zIn').onclick = () => { const z = P().zoom; zoomCenter(P(), ZSTEPS.find(s => s > z + 0.01) ?? 8); };
+$('zOut').onclick = () => { const z = P().zoom; zoomCenter(P(), [...ZSTEPS].reverse().find(s => s < z - 0.01) ?? 1); };
+$('zReset').onclick = () => resetZoom(P());
+
+/* pointer handling per pane: tap = select, pinch = zoom, drag = pan, long-press = 1.5x, double-tap = zoom */
+panes.forEach(p => {
+  const el = p.el;
+  const pts = new Map();
+  let pinch = null, moved = false, holdT = null, downAt = null, lastTap = { t: 0, x: 0, y: 0 };
+  el.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    el.setPointerCapture?.(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) {
+      moved = false; downAt = { x: e.clientX, y: e.clientY };
+      if (p.i !== g.active) setActive(p.i);
+      clearTimeout(holdT);
+      holdT = setTimeout(() => { if (pts.size === 1 && !moved) startHold(); }, 380);
+    } else if (pts.size === 2) {
+      clearTimeout(holdT);
+      const [a, b] = [...pts.values()];
+      const r = el.getBoundingClientRect();
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: p.zoom,
+        cx: (a.x + b.x) / 2 - r.left, cy: (a.y + b.y) / 2 - r.top, tx: p.tx, ty: p.ty };
+    }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 10) { moved = true; clearTimeout(holdT); }
+    const r = el.getBoundingClientRect();
+    if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()];
+      const z = Math.min(8, Math.max(1, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+      const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top;
+      p.tx = cx - (pinch.cx - pinch.tx) * (z / pinch.z);
+      p.ty = cy - (pinch.cy - pinch.ty) * (z / pinch.z);
+      p.zoom = z; if (z === 1) { p.tx = 0; p.ty = 0; }
+      moved = true; applyZoom(p);
+    } else if (pts.size === 1 && p.zoom > 1 && !g.holding) {
+      p.tx += e.clientX - prev.x; p.ty += e.clientY - prev.y; applyZoom(p);
+    }
+  });
+  const end = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size) return;
     clearTimeout(holdT);
-    const [a, b] = [...pointers.values()];
-    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, z: st.zoom, tx: st.tx, ty: st.ty };
-  }
+    if (g.holding) { endHold(); return; }
+    if (e.type !== 'pointerup' || moved || !p.v.src) return;
+    const now = performance.now(), r = el.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (now - lastTap.t < 300 && Math.hypot(x - lastTap.x, y - lastTap.y) < 30) {
+      lastTap.t = 0;
+      if (p.zoom > 1.01) resetZoom(p); else zoomAt(p, 2.5, x, y);
+    } else {
+      lastTap = { t: now, x, y };
+      $('ctrl').classList.toggle('hid');
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+  el.addEventListener('wheel', e => {
+    if (!p.v.src) return; e.preventDefault();
+    const r = el.getBoundingClientRect();
+    zoomAt(p, p.zoom * Math.exp(-e.deltaY * 0.002), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
 });
-stage.addEventListener('pointermove', e => {
-  if (!pointers.has(e.pointerId)) return;
-  const prev = pointers.get(e.pointerId);
-  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  const r = stage.getBoundingClientRect();
-  if (pointers.size === 2 && pinch) {
-    const [a, b] = [...pointers.values()];
-    const d = Math.hypot(a.x - b.x, a.y - b.y);
-    const z = Math.min(8, Math.max(1, pinch.z * d / pinch.d));
-    const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top;
-    const px = pinch.cx - r.left, py = pinch.cy - r.top;
-    // keep the content point under the original pinch centre under the current centre
-    st.tx = cx - (px - pinch.tx) * (z / pinch.z);
-    st.ty = cy - (py - pinch.ty) * (z / pinch.z);
-    st.zoom = z; panMoved = true;
-    if (z === 1) { st.tx = 0; st.ty = 0; }
-    applyZoom();
-  } else if (pointers.size === 1 && st.zoom > 1 && !st.holding) {
-    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
-    if (Math.abs(dx) + Math.abs(dy) > 0) { st.tx += dx; st.ty += dy; panMoved = true; applyZoom(); }
-  }
-});
-const pEnd = e => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; };
-stage.addEventListener('pointerup', pEnd, true);
-stage.addEventListener('pointercancel', pEnd, true);
-stage.addEventListener('dblclick', e => {
-  if (e.target.closest('button,#jog') || !v.src) return;
-  if (st.zoom > 1) { resetZoom(); return; }
-  const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, z = 2.5;
-  st.zoom = z; st.tx = x - x * z; st.ty = y - y * z; applyZoom();
-});
+window.addEventListener('resize', () => panes.forEach(applyZoom));
+
+/* long-press 1.5x */
+function startHold() {
+  const ts = targets(); if (!ts.length) return;
+  g.holding = true;
+  ts.forEach(p => { p.wasPaused = p.v.paused; p.v.playbackRate = 1.5; if (p.v.paused) p.v.play().catch(() => {}); });
+  g.holdSet = ts;
+  badge('▶▶ 1.5x');
+}
+function endHold() {
+  g.holding = false;
+  (g.holdSet || []).forEach(p => { p.v.playbackRate = g.speed; if (p.wasPaused) p.v.pause(); });
+  g.holdSet = null;
+}
 
 /* ---------- mirror ---------- */
 $('btnMirror').onclick = () => {
-  st.mirror = !st.mirror; v.classList.toggle('mirror', st.mirror);
-  $('btnMirror').classList.toggle('on', st.mirror);
+  const p = P(); p.mirror = !p.mirror; p.v.classList.toggle('mirror', p.mirror);
+  $('btnMirror').classList.toggle('on', p.mirror);
 };
 
 /* ---------- jog dial ---------- */
@@ -445,17 +574,19 @@ const jog = $('jog');
   $('jogTicks').innerHTML = `<g id="jogRot" style="transform-origin:56px 56px">${s}</g>`;
 })();
 let jogOn = store.get('jog', true);
-function setJog(on) { jogOn = on; jog.classList.toggle('show', on && !!v.src); $('btnJog').classList.toggle('on', on); store.set('jog', on); }
-v.addEventListener('loadeddata', () => setJog(jogOn));
+function setJog(on) {
+  jogOn = on; jog.classList.toggle('show', on && panes.some(p => p.v.src));
+  $('btnJog').classList.toggle('on', on); store.set('jog', on);
+}
 $('btnJog').onclick = () => setJog(!jogOn);
 let jogState = null, jogAngle = 0;
 const DEG_PER_FRAME = 12;
 jog.addEventListener('pointerdown', e => {
   e.stopPropagation(); jog.setPointerCapture(e.pointerId);
   const r = jog.getBoundingClientRect();
-  jogState = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, last: null, acc: 0 };
+  jogState = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, acc: 0 };
   jogState.last = Math.atan2(e.clientY - jogState.cy, e.clientX - jogState.cx);
-  v.pause();
+  targets().forEach(p => p.v.pause());
 });
 jog.addEventListener('pointermove', e => {
   if (!jogState) return;
@@ -470,94 +601,103 @@ jog.addEventListener('pointermove', e => {
 const jogEnd = () => { jogState = null; };
 jog.addEventListener('pointerup', jogEnd); jog.addEventListener('pointercancel', jogEnd);
 
-/* ---------- seek bar ---------- */
+/* ---------- seek bar (active pane only) ---------- */
 const seek = $('seek');
 let seeking = false, wasPlaying = false;
 function seekTo(e) {
-  const r = seek.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  v.currentTime = p * dur(); render();
+  const p = P(), r = seek.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  p.v.currentTime = x * dur(p); render();
 }
 seek.addEventListener('pointerdown', e => {
-  if (!v.src) return;
-  seek.setPointerCapture(e.pointerId); seeking = true; wasPlaying = !v.paused; v.pause(); seekTo(e);
+  if (!P().v.src) return;
+  seek.setPointerCapture(e.pointerId); seeking = true; wasPlaying = !P().v.paused; P().v.pause(); seekTo(e);
 });
 seek.addEventListener('pointermove', e => { if (seeking) seekTo(e); });
-seek.addEventListener('pointerup', () => { seeking = false; if (wasPlaying) v.play(); });
+seek.addEventListener('pointerup', () => { seeking = false; if (wasPlaying) P().v.play(); });
 seek.addEventListener('pointercancel', () => { seeking = false; });
 
 function renderMarks() {
-  const d = dur() || 1, m = $('marks');
+  const p = P(), d = dur(p) || 1, m = $('marks');
   let h = '';
-  for (const t of st.marks) h += `<div class="mk" style="left:${t / d * 100}%"></div>`;
-  if (st.A != null) h += `<div class="mk ab" data-l="A" style="left:${st.A / d * 100}%"></div>`;
-  if (st.B != null) h += `<div class="mk ab" data-l="B" style="left:${st.B / d * 100}%"></div>`;
+  for (const t of p.marks) h += `<div class="mk" style="left:${t / d * 100}%"></div>`;
+  if (p.A != null) h += `<div class="mk ab" data-l="A" style="left:${p.A / d * 100}%"></div>`;
+  if (p.B != null) h += `<div class="mk ab" data-l="B" style="left:${p.B / d * 100}%"></div>`;
   m.innerHTML = h;
   const rg = $('range');
-  if (st.A != null && st.B != null) {
-    rg.style.display = 'block'; rg.style.left = st.A / d * 100 + '%'; rg.style.width = (st.B - st.A) / d * 100 + '%';
+  if (p.A != null && p.B != null) {
+    rg.style.display = 'block'; rg.style.left = p.A / d * 100 + '%'; rg.style.width = (p.B - p.A) / d * 100 + '%';
   } else rg.style.display = 'none';
-  $('btnA').classList.toggle('on', st.A != null);
-  $('btnB').classList.toggle('on', st.B != null);
-  $('btnClearAB').style.display = st.A != null || st.B != null ? 'grid' : 'none';
+  $('btnA').classList.toggle('on', p.A != null);
+  $('btnB').classList.toggle('on', p.B != null);
+  $('btnClearAB').style.display = p.A != null || p.B != null ? 'grid' : 'none';
 }
 
-/* ---------- A / B ---------- */
+/* ---------- A / B (active pane) ---------- */
 function setA() {
-  if (!v.src) return;
-  st.A = v.currentTime;
-  if (st.B != null && st.B <= st.A) st.B = null;
-  badge('A ' + fmt(st.A) + '  #' + frameOf(st.A)); persist(); renderMarks();
+  const p = P(); if (!p.v.src) return;
+  p.A = p.v.currentTime;
+  if (p.B != null && p.B <= p.A) p.B = null;
+  badge(`A ${fmt(p.A)}  #${frameOf(p, p.A)}`); persist(p); renderMarks();
 }
 function setB() {
-  if (!v.src) return;
-  const t = v.currentTime;
-  if (st.A != null && t <= st.A) { toast('BはAより後ろにしてください'); return; }
-  st.B = t; if (st.A == null) st.A = 0;
-  badge('B ' + fmt(st.B) + '  #' + frameOf(st.B)); persist(); renderMarks();
-  if (st.loop) { v.currentTime = st.A; }
+  const p = P(); if (!p.v.src) return;
+  const t = p.v.currentTime;
+  if (p.A != null && t <= p.A) { toast('BはAより後ろにしてください'); return; }
+  p.B = t; if (p.A == null) p.A = 0;
+  badge(`B ${fmt(p.B)}  #${frameOf(p, p.B)}`); persist(p); renderMarks();
+  if (g.loop) p.v.currentTime = p.A;
 }
-$('btnA').onclick = () => (st.A != null && Math.abs(v.currentTime - st.A) < 0.5 / st.fps) ? (st.A = null, persist(), renderMarks()) : setA();
-$('btnB').onclick = () => (st.B != null && Math.abs(v.currentTime - st.B) < 0.5 / st.fps) ? (st.B = null, persist(), renderMarks()) : setB();
-$('btnClearAB').onclick = () => { st.A = st.B = null; persist(); renderMarks(); badge('区間を解除'); };
-$('btnLoop').onclick = () => { st.loop = !st.loop; $('btnLoop').classList.toggle('on', st.loop); v.loop = false; badge(st.loop ? 'ループ ON' : 'ループ OFF'); };
+const near = (p, t) => t != null && Math.abs(p.v.currentTime - t) < 0.5 / fpsOf(p);
+$('btnA').onclick = () => { const p = P(); if (near(p, p.A)) { p.A = null; persist(p); renderMarks(); } else setA(); };
+$('btnB').onclick = () => { const p = P(); if (near(p, p.B)) { p.B = null; persist(p); renderMarks(); } else setB(); };
+$('btnClearAB').onclick = () => { const p = P(); p.A = p.B = null; persist(p); renderMarks(); badge('区間を解除'); };
+$('btnLoop').onclick = () => { g.loop = !g.loop; $('btnLoop').classList.toggle('on', g.loop); badge(g.loop ? 'ループ ON' : 'ループ OFF'); };
 
-/* loop watcher: rVFC when available for frame accuracy, rAF fallback */
+/* loop watcher */
 function loopCheck() {
-  if (!st.exporting && !v.paused && v.src) {
-    const end = st.B ?? dur();
-    const start = st.A ?? 0;
-    if (st.loop && v.currentTime >= end - 0.5 / st.fps) {
-      v.currentTime = start;
-    } else if (!st.loop && st.B != null && v.currentTime >= st.B) {
-      v.pause(); v.currentTime = st.B;
+  if (!g.exporting) {
+    const ts = loaded();
+    const linked = g.layout !== 'single' && g.sync && ts.length === 2;
+    if (linked) {
+      // when either reaches its end, restart both at their start so they stay aligned
+      const hit = ts.some(p => !p.v.paused && p.v.currentTime >= endOf(p) - 0.5 / fpsOf(p));
+      if (hit) {
+        if (g.loop) ts.forEach(p => { p.v.currentTime = startOf(p); });
+        else ts.forEach(p => p.v.pause());
+      }
+    } else {
+      for (const p of ts) {
+        if (p.v.paused) continue;
+        if (g.loop && p.v.currentTime >= endOf(p) - 0.5 / fpsOf(p)) p.v.currentTime = startOf(p);
+        else if (!g.loop && p.B != null && p.v.currentTime >= p.B) { p.v.pause(); p.v.currentTime = p.B; }
+      }
     }
   }
   render();
   requestAnimationFrame(loopCheck);
 }
-v.addEventListener('ended', () => { if (st.loop && !st.exporting) { v.currentTime = st.A ?? 0; v.play(); } });
 requestAnimationFrame(loopCheck);
 
-/* ---------- markers ---------- */
+/* ---------- markers (active pane) ---------- */
 $('btnMark').onclick = addMark;
 function addMark() {
-  if (!v.src) return;
-  const t = v.currentTime;
-  if (st.marks.some(m => Math.abs(m - t) < 0.5 / st.fps)) return;
-  st.marks.push(t); st.marks.sort((a, b) => a - b); persist(); renderMarks();
-  badge('マーカー #' + frameOf(t));
+  const p = P(); if (!p.v.src) return;
+  const t = p.v.currentTime;
+  if (p.marks.some(m => Math.abs(m - t) < 0.5 / fpsOf(p))) return;
+  p.marks.push(t); p.marks.sort((a, b) => a - b); persist(p); renderMarks();
+  badge('マーカー #' + frameOf(p, t));
 }
 $('btnMarks').onclick = () => { renderMarkList(); $('markSheet').classList.add('show'); };
 function renderMarkList() {
-  const L = $('markList');
-  if (!st.marks.length) { L.innerHTML = '<p class="lbl">旗ボタンで今のコマにマーカーを付けられます。</p>'; return; }
+  const p = P(), L = $('markList');
+  if (!p.marks.length) { L.innerHTML = '<p class="lbl">旗ボタンで今のコマにマーカーを付けられます。</p>'; return; }
   L.innerHTML = '';
-  st.marks.forEach((t, i) => {
+  p.marks.forEach((t, i) => {
     const b = document.createElement('div'); b.className = 'item';
-    b.innerHTML = `<button style="flex:1;text-align:left">${fmt(t)} <small>#${frameOf(t)}</small></button><button class="del">削除</button>`;
-    b.children[0].onclick = () => { v.pause(); v.currentTime = t; $('markSheet').classList.remove('show'); };
-    b.children[1].onclick = () => { st.marks.splice(i, 1); persist(); renderMarks(); renderMarkList(); };
+    b.innerHTML = `<button style="flex:1;text-align:left">${fmt(t)} <small>#${frameOf(p, t)}</small></button><button class="del">削除</button>`;
+    b.children[0].onclick = () => { p.v.pause(); p.v.currentTime = t; $('markSheet').classList.remove('show'); };
+    b.children[1].onclick = () => { p.marks.splice(i, 1); persist(p); renderMarks(); renderMarkList(); };
     L.appendChild(b);
   });
 }
@@ -565,47 +705,45 @@ function renderMarkList() {
 /* ---------- render ---------- */
 let lastRender = '';
 function render() {
-  const t = v.currentTime || 0, d = dur();
-  const key = t.toFixed(3) + '|' + d + '|' + st.fps;
+  const p = P(), t = p.v.currentTime || 0, d = dur(p);
+  let key = g.active + '|' + t.toFixed(3) + '|' + d + '|' + fpsOf(p);
+  if (g.layout !== 'single') key += '|' + panes.map(q => (q.v.currentTime || 0).toFixed(3)).join(',');
   if (key === lastRender) return;
   lastRender = key;
   $('time').textContent = `${fmt(t)} / ${fmt(d)}`;
-  const f = '#' + frameOf(t);
+  const f = '#' + frameOf(p, t);
   $('frame').textContent = f; $('jogNum').textContent = f;
-  const p = d ? t / d * 100 : 0;
-  $('fill').style.width = p + '%'; $('knob').style.left = p + '%';
+  const x = d ? t / d * 100 : 0;
+  $('fill').style.width = x + '%'; $('knob').style.left = x + '%';
+  if (g.layout !== 'single') panes.forEach(q => { q.tag.textContent = `${q.i + 1}  #${q.v.src ? frameOf(q, q.v.currentTime || 0) : '-'}`; });
+  $('who').style.display = g.layout !== 'single' ? 'inline' : 'none';
 }
-v.addEventListener('durationchange', () => { renderMarks(); render(); });
-v.addEventListener('seeked', render);
 
 /* ---------- settings ---------- */
-st.fpsMode = store.get('fpsMode', 'auto');
-if (st.fpsMode !== 'auto') st.fps = st.fpsMode;
 function renderFpsOpts() {
   const o = $('fpsOpts'); o.innerHTML = '';
   for (const f of FPS_OPTS) {
     const b = document.createElement('button');
-    b.className = 'pill' + (f === st.fpsMode ? ' on' : '');
+    b.className = 'pill' + (f === g.fpsMode ? ' on' : '');
     b.textContent = f === 'auto' ? '自動' : f;
-    b.onclick = () => {
-      st.fpsMode = f; store.set('fpsMode', f);
-      st.fps = f === 'auto' ? (st.detectedFps || 30) : f;
-      renderFpsOpts(); lastRender = ''; render();
-    };
+    b.onclick = () => { g.fpsMode = f; store.set('fpsMode', f); renderFpsOpts(); lastRender = ''; render(); };
     o.appendChild(b);
   }
-  $('fpsDetected').textContent = `現在 ${st.fps}fps` + (st.detectedFps ? `（検出値 ${st.detectedFps}fps）` : '（自動検出は1xで少し再生すると確定します）');
+  const det = loaded().map(p => `${g.layout !== 'single' ? `画面${p.i + 1}: ` : ''}${p.detectedFps ? p.detectedFps + 'fps' : '未検出'}`).join(' / ');
+  $('fpsDetected').textContent = `現在 ${fpsOf(P())}fps` + (det ? `（検出値 ${det}）` : '') + '　※自動検出は1xで少し再生すると確定します';
 }
-$('btnSettings').onclick = () => { renderFpsOpts(); $('setSheet').classList.add('show'); };
+$('btnSettings').onclick = () => { renderFpsOpts(); renderOffline(); $('setSheet').classList.add('show'); };
 document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s) s.classList.remove('show'); }));
 
-/* ---------- save ---------- */
+/* ---------- save (active pane) ---------- */
 $('btnSave').onclick = () => {
-  if (!v.src) { toast('先に動画を開いてください'); return; }
-  const a = st.A ?? 0, b = st.B ?? dur();
-  $('clipDesc').textContent = st.A == null && st.B == null
+  const p = P();
+  if (!p.v.src) { toast('先に動画を開いてください'); return; }
+  const a = startOf(p), b = endOf(p);
+  $('clipDesc').textContent = p.A == null && p.B == null
     ? `区間未設定のため全体（${fmt(b - a)}）`
     : `${fmt(a)} 〜 ${fmt(b)}（${fmt(b - a)}）`;
+  $('saveWho').textContent = g.layout !== 'single' ? `（画面${p.i + 1}）` : '';
   $('saveSheet').classList.add('show');
 };
 
@@ -620,41 +758,37 @@ async function deliver(blob, filename) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-
-function outSize() {
-  let w = v.videoWidth, h = v.videoHeight;
-  const max = 1920, s = Math.min(1, max / Math.max(w, h));
+function outSize(v) {
+  const w = v.videoWidth, h = v.videoHeight, s = Math.min(1, 1920 / Math.max(w, h));
   return [Math.round(w * s / 2) * 2, Math.round(h * s / 2) * 2];
 }
-function drawTo(ctx, w, h) {
+function drawTo(p, ctx, w, h) {
   ctx.save();
-  if (st.mirror) { ctx.translate(w, 0); ctx.scale(-1, 1); }
-  ctx.drawImage(v, 0, 0, w, h);
+  if (p.mirror) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(p.v, 0, 0, w, h);
   ctx.restore();
 }
 
 $('saveFrame').onclick = async () => {
   $('saveSheet').classList.remove('show');
-  v.pause();
+  const p = P(); p.v.pause();
   const c = document.createElement('canvas');
-  c.width = v.videoWidth; c.height = v.videoHeight;
-  drawTo(c.getContext('2d'), c.width, c.height);
+  c.width = p.v.videoWidth; c.height = p.v.videoHeight;
+  drawTo(p, c.getContext('2d'), c.width, c.height);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-  await deliver(blob, `${st.name}_f${frameOf(v.currentTime)}.png`);
+  await deliver(blob, `${p.name}_f${frameOf(p, p.v.currentTime)}.png`);
 };
 
-let audioCtx = null, audioDest = null;
-function ensureAudio() {
-  if (audioCtx) return;
+function ensureAudio(p) {
+  if (p.audioCtx) return;
   try {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const src = audioCtx.createMediaElementSource(v);
-    audioDest = audioCtx.createMediaStreamDestination();
-    src.connect(audioCtx.destination); src.connect(audioDest);
-  } catch (e) { audioCtx = null; audioDest = null; }
+    p.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = p.audioCtx.createMediaElementSource(p.v);
+    p.audioDest = p.audioCtx.createMediaStreamDestination();
+    src.connect(p.audioCtx.destination); src.connect(p.audioDest);
+    p.v.addEventListener('play', () => { if (p.audioCtx.state === 'suspended') p.audioCtx.resume(); });
+  } catch (e) { p.audioCtx = null; p.audioDest = null; }
 }
-v.addEventListener('play', () => { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); });
-
 function pickMime() {
   const c = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   return c.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
@@ -666,17 +800,19 @@ $('busyCancel').onclick = () => cancelExport && cancelExport();
 $('saveClip').onclick = async () => {
   $('saveSheet').classList.remove('show');
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast('このブラウザは動画の書き出しに対応していません'); return; }
-  const a = st.A ?? 0, b = st.B ?? dur();
+  const p = P(), v = p.v;
+  const a = startOf(p), b = endOf(p);
   if (b - a < 0.05) { toast('区間が短すぎます'); return; }
-  const rate = $('optSpeed').checked ? st.speed : 1;
+  const rate = $('optSpeed').checked ? g.speed : 1;
   const withAudio = $('optAudio').checked && rate === 1;
-  if (withAudio) { ensureAudio(); audioCtx && audioCtx.resume(); }
+  if (withAudio) { ensureAudio(p); p.audioCtx && p.audioCtx.resume(); }
 
-  const [w, h] = outSize();
+  panes.forEach(q => q.v.pause());
+  const [w, h] = outSize(v);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d');
-  const stream = c.captureStream(Math.min(60, st.fps || 30));
-  if (withAudio && audioDest) audioDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+  const stream = c.captureStream(Math.min(60, fpsOf(p)));
+  if (withAudio && p.audioDest) p.audioDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
   const mime = pickMime();
   let rec;
   try { rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 10_000_000 }); }
@@ -684,13 +820,13 @@ $('saveClip').onclick = async () => {
   const chunks = [];
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
 
-  st.exporting = true;
+  g.exporting = true;
   const prevMuted = v.muted;
   v.muted = !withAudio;
-  v.pause(); v.playbackRate = rate;
+  v.playbackRate = rate;
   v.currentTime = a;
   await new Promise(r => v.addEventListener('seeked', r, { once: true }));
-  drawTo(ctx, w, h);
+  drawTo(p, ctx, w, h);
 
   $('busy').classList.add('show'); $('busyBar').style.width = '0';
   $('busyText').textContent = `書き出し中…（約${Math.ceil((b - a) / rate)}秒）`;
@@ -698,9 +834,8 @@ $('saveClip').onclick = async () => {
   const done = new Promise(res => { rec.onstop = res; });
   const finish = () => { cancelAnimationFrame(raf); v.pause(); if (rec.state !== 'inactive') rec.stop(); };
   cancelExport = () => { cancelled = true; finish(); };
-
   const tick = () => {
-    drawTo(ctx, w, h);
+    drawTo(p, ctx, w, h);
     $('busyBar').style.width = Math.min(100, (v.currentTime - a) / (b - a) * 100) + '%';
     if (v.currentTime >= b || v.ended) { finish(); return; }
     raf = requestAnimationFrame(tick);
@@ -711,14 +846,14 @@ $('saveClip').onclick = async () => {
   await done;
 
   $('busy').classList.remove('show');
-  st.exporting = false; cancelExport = null;
-  v.muted = prevMuted; v.playbackRate = st.speed;
+  g.exporting = false; cancelExport = null;
+  v.muted = prevMuted; v.playbackRate = g.speed;
   if (cancelled) { toast('キャンセルしました'); return; }
   const type = rec.mimeType || mime || 'video/webm';
   const blob = new Blob(chunks, { type });
   const ext = type.includes('mp4') ? 'mp4' : 'webm';
   const tag = rate !== 1 ? `_${rate}x` : '';
-  await deliver(blob, `${st.name}_${frameOf(a)}-${frameOf(b)}${tag}.${ext}`);
+  await deliver(blob, `${p.name}_${frameOf(p, a)}-${frameOf(p, b)}${tag}.${ext}`);
 };
 
 /* ---------- keyboard ---------- */
@@ -732,17 +867,30 @@ document.addEventListener('keydown', e => {
   else if (k === 'b' || k === 'B') setB();
   else if (k === 'l' || k === 'L') $('btnLoop').click();
   else if (k === 'm' || k === 'M') addMark();
-  else if (k === ']') setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(st.speed) + 1)]);
-  else if (k === '[') setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(st.speed) - 1)]);
+  else if (k === ']') setSpeed(SPEEDS[Math.min(SPEEDS.length - 1, SPEEDS.indexOf(g.speed) + 1)]);
+  else if (k === '[') setSpeed(SPEEDS[Math.max(0, SPEEDS.indexOf(g.speed) - 1)]);
+  else if (k === 'Tab') { e.preventDefault(); if (g.layout !== 'single') setActive(1 - g.active); }
+  else if (k === '+' || k === '=') $('zIn').click();
+  else if (k === '-') $('zOut').click();
+  else if (k === '0') resetZoom(P());
   else if (k === 'Escape') document.querySelectorAll('.sheet.show').forEach(s => s.classList.remove('show'));
 });
 
-renderSpeeds();
-setPlayIcon();
-
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
+/* ---------- offline ---------- */
+function renderOffline() {
+  const ok = navigator.serviceWorker && navigator.serviceWorker.controller;
+  $('offlineState').textContent = ok
+    ? 'オフライン：準備済み（ネットがなくても起動できます）'
+    : 'オフライン：未準備（一度ネット接続中に開くと準備されます）';
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+renderSpeeds();
+setLayout('single');
+setSync(g.sync);
+setPlayIcon();
 })();
 </script>
 </body>
